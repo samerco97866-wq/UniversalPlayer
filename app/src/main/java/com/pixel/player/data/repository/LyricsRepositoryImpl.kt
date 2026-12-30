@@ -20,6 +20,7 @@ import com.pixel.player.data.model.LyricsSourcePreference
 import com.pixel.player.data.model.OfflineLyrics
 import com.pixel.player.data.model.Song
 import com.pixel.player.data.model.SyncedLine
+import com.pixel.player.data.network.lyrics.ArabicLyricsFallbackSource
 import com.pixel.player.data.network.lyrics.LrcLibApiService
 import com.pixel.player.data.network.lyrics.LrcLibResponse
 import com.pixel.player.data.offline.CloudOfflineRepository
@@ -570,8 +571,19 @@ class LyricsRepositoryImpl @Inject constructor(
             latest
         }
         val match = search?.match
+        val fallbackMatch = if (match == null) {
+            ArabicLyricsFallbackSource.fetchFromLyricsOvh(
+                title = song.title,
+                artist = song.displayArtist.takeUnless(::isUnknownArtist),
+                album = song.album,
+                durationSeconds = song.duration / 1000.0,
+            )?.toSearchResult()?.takeUnless { found -> memory.rejects(found.rawLyrics) }
+        } else {
+            null
+        }
+        val finalMatch = match ?: fallbackMatch
         when {
-            match != null -> keepAutomatic(song, match.lyrics, match.rawLyrics, LyricsOrigin.REMOTE)
+            finalMatch != null -> keepAutomatic(song, finalMatch.lyrics, finalMatch.rawLyrics, LyricsOrigin.REMOTE)
             else -> {
                 if (search != null && search.failure == null) store.rememberMiss(song.id, missKey(song))
                 null
@@ -1163,10 +1175,21 @@ class LyricsRepositoryImpl @Inject constructor(
     override suspend fun searchRemote(song: Song): Result<Pair<String, List<LyricsSearchResult>>> =
         remoteRequest(R.string.failed_to_search_for_lyrics) {
             val answers = RemoteAnswers()
-            val query = combinedQueryFor(readingsToRequest(song).first())
-            searchForUser(song, answers).takeIf { it.isNotEmpty() }?.let { query to it }
+            val primary = readingsToRequest(song).first()
+            val query = combinedQueryFor(primary)
+            val lrcLibFound = searchForUser(song, answers).takeIf { it.isNotEmpty() }?.let { query to it }
                 ?: searchByComposer(song, answers)
-                ?: throw NoLyricsFoundException(query)
+            if (lrcLibFound != null) {
+                lrcLibFound
+            } else {
+                val fallback = ArabicLyricsFallbackSource.fetchFromLyricsOvh(
+                    title = primary.title,
+                    artist = primary.displayArtist.takeUnless(::isUnknownArtist),
+                    album = primary.album,
+                    durationSeconds = primary.duration / 1000.0,
+                )?.toSearchResult()
+                if (fallback != null) query to listOf(fallback) else throw NoLyricsFoundException(query)
+            }
         }
 
     /** The results for [song] under the artist it names, if any. */
@@ -1198,6 +1221,8 @@ class LyricsRepositoryImpl @Inject constructor(
         val cleanTitle = reading.title.trim()
         val cleanArtist = reading.displayArtist.trim().takeUnless(::isUnknownArtist)
         val smartTitle = cleanTitleSmart(cleanTitle, hasArtist = cleanArtist != null)
+        val normTitle = ArabicLyricsFallbackSource.normalizeArabicQuery(cleanTitle)
+        val normArtist = cleanArtist?.let(ArabicLyricsFallbackSource::normalizeArabicQuery)
         return buildList {
             if (cleanArtist != null) {
                 add(
@@ -1214,6 +1239,12 @@ class LyricsRepositoryImpl @Inject constructor(
             }
             add(RemoteSearchStrategy("track_only", trackName = cleanTitle))
             add(RemoteSearchStrategy("query_title_only", query = cleanTitle))
+            if (normTitle.isNotBlank() && normTitle != cleanTitle) {
+                if (!normArtist.isNullOrBlank()) {
+                    add(RemoteSearchStrategy("ar_norm_track+artist", trackName = normTitle, artistName = normArtist))
+                }
+                add(RemoteSearchStrategy("ar_norm_track_only", trackName = normTitle))
+            }
         }
     }
 
@@ -1221,6 +1252,8 @@ class LyricsRepositoryImpl @Inject constructor(
         remoteRequest(R.string.failed_to_search_for_lyrics) {
             val cleanTitle = title.trim()
             val cleanArtist = artist?.trim()?.takeIf { it.isNotBlank() }
+            val normTitle = ArabicLyricsFallbackSource.normalizeArabicQuery(cleanTitle)
+            val normArtist = cleanArtist?.let(ArabicLyricsFallbackSource::normalizeArabicQuery)
             val query = listOfNotNull(cleanTitle.takeIf { it.isNotBlank() }, cleanArtist).joinToString(" ")
 
             val strategies = buildList {
@@ -1228,12 +1261,25 @@ class LyricsRepositoryImpl @Inject constructor(
                 if (cleanArtist != null) {
                     add(RemoteSearchStrategy("manual_track+artist", trackName = cleanTitle, artistName = cleanArtist))
                 }
+                if (normTitle.isNotBlank() && normTitle != cleanTitle) {
+                    add(RemoteSearchStrategy("manual_ar_norm_query", query = listOfNotNull(normTitle, normArtist).joinToString(" ")))
+                    add(RemoteSearchStrategy("manual_ar_norm_track", trackName = normTitle))
+                }
             }
 
-            query to searchForUser(strategies, RemoteAnswers()) { responses ->
+            val lrcResults = searchForUser(strategies, RemoteAnswers()) { responses ->
                 responses.mapNotNull { it.toSearchResult() }
                     .sortedByDescending { it.record.hasSyncedContent }
-            }.ifEmpty { throw NoLyricsFoundException(query) }
+            }
+            val finalResults = lrcResults.ifEmpty {
+                listOfNotNull(
+                    ArabicLyricsFallbackSource.fetchFromLyricsOvh(
+                        title = cleanTitle,
+                        artist = cleanArtist,
+                    )?.toSearchResult()
+                )
+            }
+            query to finalResults.ifEmpty { throw NoLyricsFoundException(query) }
         }
 
     /** The results of the first answer with any. Throws when LRCLIB failed to answer. */

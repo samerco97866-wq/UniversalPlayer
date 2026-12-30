@@ -25,7 +25,7 @@
     </plurals>
     <string name="download_location_title">Nedlastingssted</string>
     <string name="download_location_search_subtitle">Lagre nedlastinger på intern lagring eller et SD-kort</string>
-    <string name="download_location_description">Nye nedlastinger lagres her. Filer på et SD-kort eller en USB-lagringsenhet kan leses av andre apper med lagringstilgang. De slettes hvis du avinstallerer PixelPlayer.</string>
+    <string name="download_location_description">Nye nedlastinger lagres her. Filer på et SD-kort eller en USB-lagringsenhet kan leses av andre apper med lagringstilgang. De slettes hvis du avinstallerer Universal Player.</string>
     <string name="download_location_no_volume">Sett inn et SD-kort eller koble til en USB-lagringsenhet for å lagre nedlastinger der.</string>
     <string name="download_location_free_space">%1$s ledig</string>
     <string name="download_location_other_volume">SD-kort eller USB-lagring</string>

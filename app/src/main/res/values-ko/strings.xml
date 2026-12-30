@@ -258,7 +258,7 @@
     <string name="cloud_download_nothing_to_queue">동기화된 클라우드 트랙이 모두 이미 다운로드되었거나 대기 중입니다.</string>
     <string name="cloud_download_batch_failed">모든 클라우드 다운로드를 대기열에 추가할 수 없습니다. 다운로드에서 이미 대기 중인 트랙을 확인하세요.</string>
     <string name="cloud_download_export_folder_title">내보내기 폴더</string>
-    <string name="cloud_download_export_folder_description">오프라인 사본은 항상 PixelPlayer 비공개로 유지됩니다. Music 같은 폴더를 선택하면 새 다운로드의 별도 사본도 함께 저장됩니다.</string>
+    <string name="cloud_download_export_folder_description">오프라인 사본은 항상 Universal Player 비공개로 유지됩니다. Music 같은 폴더를 선택하면 새 다운로드의 별도 사본도 함께 저장됩니다.</string>
     <string name="cloud_download_export_folder_selected">사본 저장 위치: %1$s</string>
     <string name="cloud_download_export_choose_folder">폴더 선택</string>
     <string name="cloud_download_export_change_folder">폴더 변경</string>

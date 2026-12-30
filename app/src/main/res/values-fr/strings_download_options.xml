@@ -26,7 +26,7 @@
     </plurals>
     <string name="download_location_title">Emplacement des téléchargements</string>
     <string name="download_location_search_subtitle">Enregistrer les téléchargements dans le stockage interne ou sur une carte SD</string>
-    <string name="download_location_description">Les nouveaux téléchargements sont enregistrés ici. Les fichiers sur une carte SD ou un stockage USB peuvent être lus par d\'autres applications ayant accès au stockage. Désinstaller PixelPlayer les supprime.</string>
+    <string name="download_location_description">Les nouveaux téléchargements sont enregistrés ici. Les fichiers sur une carte SD ou un stockage USB peuvent être lus par d\'autres applications ayant accès au stockage. Désinstaller Universal Player les supprime.</string>
     <string name="download_location_no_volume">Insérez une carte SD ou connectez un stockage USB pour y enregistrer les téléchargements.</string>
     <string name="download_location_free_space">%1$s libres</string>
     <string name="download_location_other_volume">Carte SD ou stockage USB</string>

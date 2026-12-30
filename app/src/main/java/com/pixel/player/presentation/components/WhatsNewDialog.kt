@@ -412,15 +412,6 @@ internal fun WhatsNewDialog(
                                 TextButton(onClick = { showHistory = false }) {
                                     Text(stringResource(R.string.whats_new_back))
                                 }
-                                TextButton(onClick = { context.openUrl(AppReleaseSource.RELEASES_URL) }) {
-                                    Text(stringResource(R.string.presentation_batch_g_changelog_view_github))
-                                }
-                            } else {
-                                TextButton(onClick = {
-                                    context.openUrl(AppReleaseSource.releasePageUrl(BuildConfig.VERSION_NAME))
-                                }) {
-                                    Text(stringResource(R.string.updates_action_release_notes))
-                                }
                             }
                             Button(onClick = onDismiss) {
                                 Text(stringResource(R.string.whats_new_close))

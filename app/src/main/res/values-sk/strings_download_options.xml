@@ -27,7 +27,7 @@
     </plurals>
     <string name="download_location_title">Umiestnenie stiahnutých súborov</string>
     <string name="download_location_search_subtitle">Ukladanie stiahnutých súborov do interného úložiska alebo na kartu SD</string>
-    <string name="download_location_description">Nové stiahnuté súbory sa ukladajú sem. Súbory na karte SD alebo úložisku USB môžu čítať aj iné aplikácie s prístupom k úložisku. Odinštalovaním aplikácie PixelPlayer sa odstránia.</string>
+    <string name="download_location_description">Nové stiahnuté súbory sa ukladajú sem. Súbory na karte SD alebo úložisku USB môžu čítať aj iné aplikácie s prístupom k úložisku. Odinštalovaním aplikácie Universal Player sa odstránia.</string>
     <string name="download_location_no_volume">Ak chcete stiahnuté súbory ukladať inam, vložte kartu SD alebo pripojte úložisko USB.</string>
     <string name="download_location_free_space">Voľné miesto: %1$s</string>
     <string name="download_location_other_volume">Karta SD alebo úložisko USB</string>

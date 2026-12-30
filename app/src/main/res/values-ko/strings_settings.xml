@@ -285,11 +285,11 @@
     <string name="toast_regenerated_palettes_partial">%2$d개 중 %1$d개의 앨범 아트 팔레트가 재생성되었습니다</string>
     <string name="toast_stats_regeneration_started">통계 재생성 시작됨</string>
     <string name="working_ellipsis">작업 중…</string>
-    <string name="setcat_about_pixelplayer_title">PixelPlayer 정보</string>
+    <string name="setcat_about_pixelplayer_title">Universal Player 정보</string>
     <string name="updates_title">업데이트</string>
     <string name="updates_settings_subtitle">버전 확인 및 릴리스 채널</string>
     <string name="updates_check_row_title">업데이트 확인</string>
-    <string name="updates_installed_title">PixelPlayer 업데이트 완료</string>
+    <string name="updates_installed_title">Universal Player 업데이트 완료</string>
     <string name="updates_installed_version">설치된 버전: %1$s</string>
     <string name="updates_channel_stable">안정</string>
     <string name="updates_channel_alpha">알파</string>
@@ -334,8 +334,8 @@
     <string name="updates_switch_action_close">닫기</string>
     <string name="updates_notification_channel">앱 업데이트</string>
     <string name="updates_notification_title">업데이트 사용 가능</string>
-    <string name="updates_notification_text">PixelPlayer %1$s 버전을 설치할 준비가 되었습니다.</string>
-    <string name="updates_notification_confirm_title">PixelPlayer 업데이트 마무리</string>
+    <string name="updates_notification_text">Universal Player %1$s 버전을 설치할 준비가 되었습니다.</string>
+    <string name="updates_notification_confirm_title">Universal Player 업데이트 마무리</string>
     <string name="updates_notification_confirm_text">탭하여 설치를 확인하세요.</string>
     <string name="setcat_m3u_sync_section">플레이리스트 동기화</string>
     <string name="setcat_m3u_sync_title">자동 M3U 동기화</string>

@@ -24,7 +24,7 @@
     </plurals>
     <string name="download_location_title">下载位置</string>
     <string name="download_location_search_subtitle">将下载保存到内部存储或 SD 卡</string>
-    <string name="download_location_description">新的下载会保存在这里。拥有存储访问权限的其他应用可以读取 SD 卡或 USB 存储上的文件。卸载 PixelPlayer 会删除这些文件。</string>
+    <string name="download_location_description">新的下载会保存在这里。拥有存储访问权限的其他应用可以读取 SD 卡或 USB 存储上的文件。卸载 Universal Player 会删除这些文件。</string>
     <string name="download_location_no_volume">插入 SD 卡或连接 USB 存储，即可将下载保存到其中。</string>
     <string name="download_location_free_space">可用 %1$s</string>
     <string name="download_location_other_volume">SD 卡或 USB 存储</string>

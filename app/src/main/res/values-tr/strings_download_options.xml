@@ -25,7 +25,7 @@
     </plurals>
     <string name="download_location_title">İndirme konumu</string>
     <string name="download_location_search_subtitle">İndirmeleri dahili depolamaya veya SD karta kaydedin</string>
-    <string name="download_location_description">Yeni indirmeler buraya kaydedilir. SD kart veya USB depolamadaki dosyaları, depolama erişimi olan diğer uygulamalar okuyabilir. PixelPlayer kaldırıldığında bu dosyalar silinir.</string>
+    <string name="download_location_description">Yeni indirmeler buraya kaydedilir. SD kart veya USB depolamadaki dosyaları, depolama erişimi olan diğer uygulamalar okuyabilir. Universal Player kaldırıldığında bu dosyalar silinir.</string>
     <string name="download_location_no_volume">İndirmeleri oraya kaydetmek için bir SD kart takın veya USB depolama bağlayın.</string>
     <string name="download_location_free_space">%1$s boş</string>
     <string name="download_location_other_volume">SD kart veya USB depolama</string>

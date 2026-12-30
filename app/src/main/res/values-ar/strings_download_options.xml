@@ -29,7 +29,7 @@
     </plurals>
     <string name="download_location_title">موقع التنزيل</string>
     <string name="download_location_search_subtitle">حفظ التنزيلات في وحدة التخزين الداخلية أو على بطاقة SD</string>
-    <string name="download_location_description">تُحفظ التنزيلات الجديدة هنا. يمكن للتطبيقات الأخرى التي لديها إذن الوصول إلى التخزين قراءة الملفات الموجودة على بطاقة SD أو وحدة تخزين USB. تؤدي إزالة تثبيت PixelPlayer إلى حذفها.</string>
+    <string name="download_location_description">تُحفظ التنزيلات الجديدة هنا. يمكن للتطبيقات الأخرى التي لديها إذن الوصول إلى التخزين قراءة الملفات الموجودة على بطاقة SD أو وحدة تخزين USB. تؤدي إزالة تثبيت Universal Player إلى حذفها.</string>
     <string name="download_location_no_volume">أدخل بطاقة SD أو وصّل وحدة تخزين USB لحفظ التنزيلات عليها.</string>
     <string name="download_location_free_space">المساحة المتوفرة: %1$s</string>
     <string name="download_location_other_volume">بطاقة SD أو وحدة تخزين USB</string>

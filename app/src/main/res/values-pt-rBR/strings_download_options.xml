@@ -26,7 +26,7 @@
     </plurals>
     <string name="download_location_title">Local dos downloads</string>
     <string name="download_location_search_subtitle">Salve os downloads no armazenamento interno ou em um cartão SD</string>
-    <string name="download_location_description">Os novos downloads são salvos aqui. Arquivos em um cartão SD ou armazenamento USB podem ser lidos por outros aplicativos com acesso ao armazenamento. Desinstalar o PixelPlayer exclui esses arquivos.</string>
+    <string name="download_location_description">Os novos downloads são salvos aqui. Arquivos em um cartão SD ou armazenamento USB podem ser lidos por outros aplicativos com acesso ao armazenamento. Desinstalar o Universal Player exclui esses arquivos.</string>
     <string name="download_location_no_volume">Insira um cartão SD ou conecte um armazenamento USB para salvar os downloads nele.</string>
     <string name="download_location_free_space">%1$s livres</string>
     <string name="download_location_other_volume">Cartão SD ou armazenamento USB</string>

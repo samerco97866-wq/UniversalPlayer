@@ -91,7 +91,7 @@
     <string name="recap_summary_listening_style">Lyttestil</string>
     <string name="recap_share">Del</string>
     <string name="recap_share_chooser_title">Del oppsummeringen</string>
-    <string name="recap_share_text">Mitt %1$d i musikk, laget med PixelPlayer</string>
+    <string name="recap_share_text">Mitt %1$d i musikk, laget med Universal Player</string>
     <string name="recap_share_failed">Kunne ikke lage oppsummeringsbildet</string>
     <string name="recap_replay">Se igjen</string>
 </resources>

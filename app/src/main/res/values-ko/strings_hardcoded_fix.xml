@@ -29,7 +29,7 @@
     <string name="about_role_foss_maintainer">FOSS 버전 메인테이너</string>
     <string name="about_role_original_maintainer">제작자 / 비FOSS 버전 메인테이너</string>
     <string name="about_maintainer_foss_detail">PixelPlayer를 관리합니다. GitHub 및 Telegram: @lostf1sh.</string>
-    <string name="about_maintainer_original_detail">Google Play의 원본(비FOSS) PixelPlayer 제작자이자 메인테이너입니다.</string>
+    <string name="about_maintainer_original_detail">Google Play의 원본(비FOSS) Universal Player 제작자이자 메인테이너입니다.</string>
     <string name="about_badge_original_app">원본 앱</string>
 
     <string name="storage_internal">내부 저장공간</string>

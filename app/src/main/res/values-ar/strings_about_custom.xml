@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_developer_label">المطور</string>
+    <string name="about_whatsapp_cta">تواصل معنا عبر واتساب</string>
+    <string name="about_whatsapp_subtitle">اضغط لفتح محادثة واتساب مباشرة</string>
+    <string name="about_whatsapp_unavailable">تعذر فتح واتساب</string>
+    <string name="about_app_tagline">المشغل الكوني للموسيقى</string>
+</resources>

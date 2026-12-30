@@ -1503,14 +1503,6 @@ fun SettingsCategoryScreen(
                                     modifier = Modifier.settingHighlight("item_about_app", highlightKey),
                                     onClick = { navController.navigateSafely("about") }
                                 )
-                                SettingsItem(
-                                    title = stringResource(R.string.updates_check_row_title),
-                                    subtitle = stringResource(R.string.updates_settings_subtitle),
-                                    leadingIcon = { Icon(Icons.Rounded.SystemUpdate, null, tint = MaterialTheme.colorScheme.secondary) },
-                                    trailingIcon = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
-                                    modifier = Modifier.settingHighlight("item_updates", highlightKey),
-                                    onClick = { navController.navigateSafely(Screen.Updates.route) }
-                                )
                             }
                         }
                         SettingsCategory.EQUALIZER -> {

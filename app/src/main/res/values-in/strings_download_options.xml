@@ -24,7 +24,7 @@
     </plurals>
     <string name="download_location_title">Lokasi unduhan</string>
     <string name="download_location_search_subtitle">Simpan unduhan ke penyimpanan internal atau kartu SD</string>
-    <string name="download_location_description">Unduhan baru disimpan di sini. File di kartu SD atau penyimpanan USB dapat dibaca aplikasi lain yang memiliki akses penyimpanan. Menghapus instalasi PixelPlayer akan menghapus file tersebut.</string>
+    <string name="download_location_description">Unduhan baru disimpan di sini. File di kartu SD atau penyimpanan USB dapat dibaca aplikasi lain yang memiliki akses penyimpanan. Menghapus instalasi Universal Player akan menghapus file tersebut.</string>
     <string name="download_location_no_volume">Masukkan kartu SD atau hubungkan penyimpanan USB untuk menyimpan unduhan di sana.</string>
     <string name="download_location_free_space">%1$s tersedia</string>
     <string name="download_location_other_volume">Kartu SD atau penyimpanan USB</string>

@@ -516,10 +516,11 @@ class MainActivity : ComponentActivity() {
                                     val info = packageManager.getPackageInfo(packageName, 0)
                                     info.lastUpdateTime > info.firstInstallTime
                                 }
-                                showUpdate = userPreferencesRepository.consumeUpdateNotice(
+                                userPreferencesRepository.consumeUpdateNotice(
                                     BuildConfig.VERSION_CODE,
                                     upgradedInstall = upgradedInstall
                                 )
+                                showUpdate = false
                             }
                             val whatsNewProgress = remember { Animatable(0f) }
                             WhatsNewDialog(

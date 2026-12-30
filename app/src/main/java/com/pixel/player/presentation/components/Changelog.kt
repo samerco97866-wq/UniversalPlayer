@@ -137,32 +137,8 @@ fun ChangelogCategory(section: ChangelogSection) {
                             .size(8.dp)
                             .background(MaterialTheme.colorScheme.primary, CircleShape)
                     )
-                    val linkColor = MaterialTheme.colorScheme.primary
-                    val annotatedText = remember(item, linkColor) {
-                        buildAnnotatedString {
-                            var lastIndex = 0
-                            MENTION_REGEX.findAll(item).forEach { match ->
-                                append(item.substring(lastIndex, match.range.first))
-                                val username = match.groupValues[1]
-                                withLink(
-                                    LinkAnnotation.Url(
-                                        url = "https://github.com/$username",
-                                        styles = TextLinkStyles(
-                                            style = SpanStyle(color = linkColor)
-                                        )
-                                    )
-                                ) {
-                                    append(match.value)
-                                }
-                                lastIndex = match.range.last + 1
-                            }
-                            if (lastIndex < item.length) {
-                                append(item.substring(lastIndex))
-                            }
-                        }
-                    }
                     Text(
-                        text = annotatedText,
+                        text = item,
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )

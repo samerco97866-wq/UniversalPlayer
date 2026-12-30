@@ -24,7 +24,7 @@
     </plurals>
     <string name="download_location_title">Vị trí tải xuống</string>
     <string name="download_location_search_subtitle">Lưu bản tải xuống vào bộ nhớ trong hoặc thẻ SD</string>
-    <string name="download_location_description">Các bản tải xuống mới được lưu tại đây. Ứng dụng khác có quyền truy cập bộ nhớ có thể đọc các tệp trên thẻ SD hoặc bộ nhớ USB. Gỡ cài đặt PixelPlayer sẽ xóa các tệp này.</string>
+    <string name="download_location_description">Các bản tải xuống mới được lưu tại đây. Ứng dụng khác có quyền truy cập bộ nhớ có thể đọc các tệp trên thẻ SD hoặc bộ nhớ USB. Gỡ cài đặt Universal Player sẽ xóa các tệp này.</string>
     <string name="download_location_no_volume">Lắp thẻ SD hoặc kết nối bộ nhớ USB để lưu bản tải xuống vào đó.</string>
     <string name="download_location_free_space">Còn trống %1$s</string>
     <string name="download_location_other_volume">Thẻ SD hoặc bộ nhớ USB</string>

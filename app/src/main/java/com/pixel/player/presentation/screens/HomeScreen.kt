@@ -375,11 +375,6 @@ fun HomeScreen(
     val bottomGradientHeight = resolveMainScreenBottomGradientHeight(navBarLayout, useNavigationRail)
 
     var showOptionsBottomSheet by remember { mutableStateOf(false) }
-    var showWhatsNew by rememberSaveable { mutableStateOf(false) }
-    var changelogButtonCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
-    var whatsNewAnchor by remember { mutableStateOf<Rect?>(null) }
-    val whatsNewProgress = remember { Animatable(0f) }
-    var showBetaInfoBottomSheet by remember { mutableStateOf(false) }
     var showStreamingProviderSheet by remember { mutableStateOf(false) }
     var songForOptions by remember { mutableStateOf<HomeSongOptions?>(null) }
 
@@ -484,20 +479,11 @@ fun HomeScreen(
                     onNavigationIconClick = {
                         navController.navigateSafely(Screen.Settings.route)
                     },
-                    onMoreOptionsClick = {
-                        whatsNewAnchor = changelogButtonCoordinates?.whatsNewAnchorBounds()
-                        showWhatsNew = true
-                    },
-                    onBetaClick = {
-                        showBetaInfoBottomSheet = true
-                    },
                     onStreamingClick = {
-                          showStreamingProviderSheet = true
+                        showStreamingProviderSheet = true
                     },
                     onMenuClick = onOpenSidebar,
                     isScrolled = isScrolledPastThreshold.value,
-                    onChangelogPositioned = { changelogButtonCoordinates = it },
-                    changelogProgress = { whatsNewProgress.value },
                 )
             }
         ) { innerPadding ->
@@ -873,22 +859,6 @@ fun HomeScreen(
                     sheetCloser.close { navController.navigateSafely(Screen.DJSpace.route) }
                 }
             )
-        }
-    }
-    WhatsNewDialog(
-        open = showWhatsNew,
-        anchor = whatsNewAnchor,
-        openProgress = whatsNewProgress,
-        updated = false,
-        onDismiss = { showWhatsNew = false },
-        onClosed = {},
-    )
-    if (showBetaInfoBottomSheet) {
-        AppModalBottomSheet(
-            onDismissRequest = { showBetaInfoBottomSheet = false },
-            sheetState = rememberModalSheetState(),
-        ) {
-            BetaInfoBottomSheet()
         }
     }
     if (showStreamingProviderSheet) {

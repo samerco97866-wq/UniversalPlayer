@@ -25,7 +25,7 @@
     </plurals>
     <string name="download_location_title">Download-Speicherort</string>
     <string name="download_location_search_subtitle">Downloads im internen Speicher oder auf einer SD-Karte speichern</string>
-    <string name="download_location_description">Neue Downloads werden hier gespeichert. Dateien auf einer SD-Karte oder einem USB-Speicher können von anderen Apps mit Speicherzugriff gelesen werden. Wenn du PixelPlayer deinstallierst, werden sie gelöscht.</string>
+    <string name="download_location_description">Neue Downloads werden hier gespeichert. Dateien auf einer SD-Karte oder einem USB-Speicher können von anderen Apps mit Speicherzugriff gelesen werden. Wenn du Universal Player deinstallierst, werden sie gelöscht.</string>
     <string name="download_location_no_volume">Lege eine SD-Karte ein oder schließe einen USB-Speicher an, um Downloads dort zu speichern.</string>
     <string name="download_location_free_space">%1$s frei</string>
     <string name="download_location_other_volume">SD-Karte oder USB-Speicher</string>

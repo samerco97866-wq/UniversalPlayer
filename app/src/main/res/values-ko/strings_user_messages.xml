@@ -38,7 +38,7 @@
     <string name="restore_progress_done">복원 완료</string>
     <string name="backup_error_unreadable">백업 파일이 비어 있거나 열 수 없습니다.</string>
     <string name="backup_error_too_large">백업 파일이 너무 커서 안전하게 복원할 수 없습니다.</string>
-    <string name="backup_error_not_a_backup">이 파일은 PixelPlayer 백업이 아닙니다.</string>
+    <string name="backup_error_not_a_backup">이 파일은 Universal Player 백업이 아닙니다.</string>
     <string name="backup_error_damaged">백업 파일이 손상되었습니다.</string>
     <string name="backup_error_too_old">더 이상 지원되지 않는 버전의 백업입니다.</string>
     <string name="backup_error_write">백업 파일을 저장하지 못했습니다. 여유 공간을 확인한 후 다시 시도하세요.</string>

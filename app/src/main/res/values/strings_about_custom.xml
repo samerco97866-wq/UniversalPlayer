@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_developer_label">Developer</string>
+    <string name="about_developer_name" translatable="false">سامر محمد زكريا محمد</string>
+    <string name="about_whatsapp_cta">Contact us on WhatsApp</string>
+    <string name="about_whatsapp_number" translatable="false">0906610859</string>
+    <string name="about_whatsapp_subtitle">Tap to open a WhatsApp chat directly</string>
+    <string name="about_whatsapp_unavailable">Could not open WhatsApp</string>
+    <string name="about_app_tagline">Your universal music player</string>
+</resources>

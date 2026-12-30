@@ -27,7 +27,7 @@
     </plurals>
     <string name="download_location_title">Место для загрузок</string>
     <string name="download_location_search_subtitle">Сохранять загрузки во внутреннюю память или на SD-карту</string>
-    <string name="download_location_description">Новые загрузки сохраняются здесь. Файлы на SD-карте или USB-накопителе могут читать другие приложения с доступом к хранилищу. При удалении PixelPlayer эти файлы тоже удаляются.</string>
+    <string name="download_location_description">Новые загрузки сохраняются здесь. Файлы на SD-карте или USB-накопителе могут читать другие приложения с доступом к хранилищу. При удалении Universal Player эти файлы тоже удаляются.</string>
     <string name="download_location_no_volume">Вставьте SD-карту или подключите USB-накопитель, чтобы сохранять загрузки туда.</string>
     <string name="download_location_free_space">Свободно %1$s</string>
     <string name="download_location_other_volume">SD-карта или USB-накопитель</string>
