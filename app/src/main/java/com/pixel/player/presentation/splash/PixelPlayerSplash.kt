@@ -72,10 +72,11 @@ private const val ContainerToGlyph = 1.85f
 private const val HaloToContainer = 1.24f
 
 private const val SystemSplashWaitTimeoutMs = 700L
-private const val NoteBeatDelayMs = 170L
-private const val EmblemBeatDelayMs = 500L
-private const val RevealDelayMs = 700L
-private const val RevealDurationMs = 480
+private const val SplashIconHoldMs = 1200L
+private const val NoteBeatDelayMs = 220L
+private const val EmblemBeatDelayMs = 620L
+private const val RevealDelayMs = 950L
+private const val RevealDurationMs = 550
 
 /** Frames the app is drawn for under the splash, which loads its shaders and first covers. */
 private const val AppWarmUpFrames = 3
@@ -166,8 +167,9 @@ fun PixelPlayerSplash(
         withTimeoutOrNull(SystemSplashWaitTimeoutMs) {
             snapshotFlow { state.systemSplashGone }.first { it }
         }
+        delay(SplashIconHoldMs)
         coroutineScope {
-            launch { blend.animateTo(1f, tween(420, easing = FastOutSlowInEasing)) }
+            launch { blend.animateTo(1f, tween(480, easing = FastOutSlowInEasing)) }
             launch { enter.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 300f)) }
             launch { settle.animateTo(1f, spring(dampingRatio = 0.8f, stiffness = 320f)) }
             launch {
