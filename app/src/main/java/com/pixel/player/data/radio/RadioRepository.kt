@@ -60,15 +60,18 @@ class RadioRepository @Inject constructor(
             baseQuery(limit, order = "clickcount") + ("countrycode" to countryCode),
         )
 
-    suspend fun stationsWithTag(tag: String, limit: Int = 40): List<RadioStation> =
-        stations(
+    suspend fun stationsWithTag(tag: String, limit: Int = 40): List<RadioStation> {
+        if (RadioGenres.isBlockedTag(tag)) return emptyList()
+        return stations(
             "tag:$tag:$limit",
             "json/stations/search",
             baseQuery(limit, order = "clickcount") + mapOf("tag" to tag, "tagExact" to "true"),
         )
+    }
 
     /** Stations whose name contains [query], most listened first. Not cached. */
     suspend fun search(query: String, limit: Int = 60): List<RadioStation> = withContext(dispatchers.default) {
+        if (RadioGenres.isBlockedTag(query)) return@withContext emptyList()
         RadioBrowserParser.stations(
             client.get("json/stations/search", baseQuery(limit, order = "clickcount") + ("name" to query.trim()))
         )

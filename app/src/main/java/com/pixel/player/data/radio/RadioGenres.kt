@@ -28,7 +28,6 @@ object RadioGenres {
         "90s" to R.string.radio_genre_90s,
         "00s" to R.string.radio_genre_00s,
         "country" to R.string.radio_genre_country,
-        "christian" to R.string.radio_genre_christian,
         "gospel" to R.string.radio_genre_gospel,
         "electronic" to R.string.radio_genre_electronic,
         "house" to R.string.radio_genre_house,
@@ -78,10 +77,17 @@ object RadioGenres {
         "soundtracks" to R.string.radio_genre_soundtrack,
     )
 
-    fun isKnown(tag: String): Boolean = tag in labels
+    private val blockedTerms = setOf("christian", "مسيحي")
+
+    fun isBlockedTag(tag: String): Boolean {
+        val lower = tag.trim().lowercase(Locale.ROOT)
+        return blockedTerms.any { lower == it || lower.contains(it) }
+    }
+
+    fun isKnown(tag: String): Boolean = !isBlockedTag(tag) && tag in labels
 
     @StringRes
-    fun labelRes(tag: String): Int? = labels[tag]
+    fun labelRes(tag: String): Int? = if (isBlockedTag(tag)) null else labels[tag]
 
     /**
      * Readable form of a free-text tag: `western-europe` becomes `Western Europe`. Used where

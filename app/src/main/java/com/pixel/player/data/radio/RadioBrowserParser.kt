@@ -113,6 +113,8 @@ internal object RadioBrowserParser {
             ) ?: return null
         // hidebroken=true already filters these out; older mirrors ignore the parameter.
         if (dto.lastCheckOk == 0) return null
+        val rawTags = dto.tags.orEmpty()
+        if (rawTags.split(',').any { RadioGenres.isBlockedTag(it) }) return null
         return RadioStation(
             uuid = uuid,
             name = name,
@@ -138,7 +140,7 @@ internal object RadioBrowserParser {
         return raw.split(',')
             .asSequence()
             .map { it.trim().lowercase(Locale.ROOT) }
-            .filter { it.isNotEmpty() && it.length <= 40 }
+            .filter { it.isNotEmpty() && it.length <= 40 && !RadioGenres.isBlockedTag(it) }
             .distinct()
             .take(MAX_TAGS)
             .toList()
