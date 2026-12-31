@@ -70,6 +70,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
@@ -80,6 +81,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -1232,7 +1234,8 @@ fun SongListItemFavsWrapper(
 @OptIn(ExperimentalTextApi::class)
 @Composable
 internal fun rememberYourMixTitleStyle(): TextStyle {
-    return remember {
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    return remember(isRtl) {
         TextStyle(
             fontFamily = FontFamily(
                 Font(
@@ -1249,8 +1252,8 @@ internal fun rememberYourMixTitleStyle(): TextStyle {
             ),
             fontWeight = FontWeight(760),
             fontSize = 64.sp,
-            // Relative so it follows the auto-sized font size.
-            lineHeight = 0.97.em
+            // Relative so it follows the auto-sized font size; Arabic needs taller lines to avoid overlap.
+            lineHeight = if (isRtl) 1.32.em else 0.97.em
         )
     }.withTitleFont()
 }

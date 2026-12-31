@@ -4,6 +4,7 @@
     <style name="Theme.PixelPlayer" parent="Theme.Material3.DynamicColors.DayNight">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/splash_background</item>
     </style>
 
     <!-- Lets vectors that paint ?attr/colorSurface blend into the screens drawn by Compose. -->

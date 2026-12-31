@@ -360,23 +360,21 @@ class MainActivity : ComponentActivity() {
         // The animated splash covers the app while it loads. Without it the system splash has to.
         splashScreen.setKeepOnScreenCondition { !playAnimatedSplash && !(isThemeKnown && isFirstScreenComposed) }
         if (playAnimatedSplash) {
-            // PixelPlayerSplash's first frame is the system splash's last one, so the system view
-            // only needs a short fade to cover device-specific icon rendering differences.
+            // PixelPlayerSplash's first frame is the system splash's last one, so keep the system
+            // splash view intact and cross-fade smoothly once the first frame is scheduled to draw.
             splashScreen.setOnExitAnimationListener { provider ->
                 undoSplashSystemBars()
-                // The app already shows this background underneath. With only the icon left, the
-                // fade needs no layer the size of the screen.
-                provider.view.background = null
-                provider.view.forceHasOverlappingRendering(false)
-                provider.view.animate()
-                    .alpha(0f)
-                    .setDuration(SYSTEM_SPLASH_HANDOFF_MS)
-                    .withEndAction {
-                        provider.remove()
-                        undoSplashSystemBars()
-                        splashState.systemSplashGone = true
-                    }
-                    .start()
+                provider.view.post {
+                    provider.view.animate()
+                        .alpha(0f)
+                        .setDuration(SYSTEM_SPLASH_HANDOFF_MS)
+                        .withEndAction {
+                            provider.remove()
+                            undoSplashSystemBars()
+                            splashState.systemSplashGone = true
+                        }
+                        .start()
+                }
             }
         }
         val shouldBenchmarkRebuildDatabase = intent.requestsBenchmarkRebuild()

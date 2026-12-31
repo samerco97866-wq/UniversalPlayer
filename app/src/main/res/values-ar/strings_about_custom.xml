@@ -5,4 +5,5 @@
     <string name="about_whatsapp_subtitle">اضغط لفتح محادثة واتساب مباشرة</string>
     <string name="about_whatsapp_unavailable">تعذر فتح واتساب</string>
     <string name="about_app_tagline">المشغل الكوني للموسيقى</string>
+    <string name="setup_developed_by">من تطوير سامر محمد زكريا</string>
 </resources>
