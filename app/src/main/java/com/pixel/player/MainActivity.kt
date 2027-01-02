@@ -251,8 +251,6 @@ private data class DismissUndoBarSlice(
     val durationMillis: Long = 4000L
 )
 
-private const val SYSTEM_SPLASH_HANDOFF_MS = 150L
-
 /** Blur radius, in pixels, behind the fully expanded player when player expansion blur is on. */
 private const val PlayerExpansionBlurMaxPx = 120f
 
@@ -360,21 +358,13 @@ class MainActivity : ComponentActivity() {
         // The animated splash covers the app while it loads. Without it the system splash has to.
         splashScreen.setKeepOnScreenCondition { !playAnimatedSplash && !(isThemeKnown && isFirstScreenComposed) }
         if (playAnimatedSplash) {
-            // PixelPlayerSplash's first frame is the system splash's last one, so keep the system
-            // splash view intact and cross-fade smoothly once the first frame is scheduled to draw.
+            // The system splash shows only the flat background, so hand off directly to
+            // PixelPlayerSplash so its animation starts immediately.
             splashScreen.setOnExitAnimationListener { provider ->
                 undoSplashSystemBars()
-                provider.view.post {
-                    provider.view.animate()
-                        .alpha(0f)
-                        .setDuration(SYSTEM_SPLASH_HANDOFF_MS)
-                        .withEndAction {
-                            provider.remove()
-                            undoSplashSystemBars()
-                            splashState.systemSplashGone = true
-                        }
-                        .start()
-                }
+                provider.remove()
+                undoSplashSystemBars()
+                splashState.systemSplashGone = true
             }
         }
         val shouldBenchmarkRebuildDatabase = intent.requestsBenchmarkRebuild()

@@ -72,7 +72,6 @@ private const val ContainerToGlyph = 1.85f
 private const val HaloToContainer = 1.24f
 
 private const val SystemSplashWaitTimeoutMs = 700L
-private const val SplashIconHoldMs = 1200L
 private const val NoteBeatDelayMs = 220L
 private const val EmblemBeatDelayMs = 620L
 private const val RevealDelayMs = 950L
@@ -167,7 +166,6 @@ fun PixelPlayerSplash(
         withTimeoutOrNull(SystemSplashWaitTimeoutMs) {
             snapshotFlow { state.systemSplashGone }.first { it }
         }
-        delay(SplashIconHoldMs)
         coroutineScope {
             launch { blend.animateTo(1f, tween(480, easing = FastOutSlowInEasing)) }
             launch { enter.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 300f)) }
